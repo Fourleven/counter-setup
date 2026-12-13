@@ -8,11 +8,13 @@ set -eu
 
 URL=""
 USER_NAME=""
+NEW_ACCESS=0
 SHOW_HELP=0
 for arg in "$@"; do
   case "$arg" in
     --url=*) URL="${arg#--url=}" ;;
     --user=*) USER_NAME="${arg#--user=}" ;;
+    --new-access) NEW_ACCESS=1 ;;
     --url)
       echo "Use --url=http://host:port" >&2
       exit 2
@@ -100,6 +102,11 @@ echo
 echo "$LINK"
 echo
 echo "Scan this with Counter. Enter the Dashboard password in the app."
+if [ "$NEW_ACCESS" = 1 ]; then
+  echo "This helper only issues a pairing code; it does not rotate the Dashboard password."
+  echo "To set a new password, use: hermes config unset dashboard.basic_auth.password_hash"
+  echo "then stop and start the Dashboard."
+fi
 echo
 
 if command -v qrencode >/dev/null 2>&1; then

@@ -3,7 +3,8 @@
 # The password is entered in Counter and is never written here.
 param(
     [string]$Url = "",
-    [string]$User = ""
+    [string]$User = "",
+    [switch]$NewAccess
 )
 
 $ErrorActionPreference = "Stop"
@@ -45,6 +46,11 @@ Write-Host ""
 Write-Host $link
 Write-Host ""
 Write-Host "Scan this with Counter. Enter the Dashboard password in the app."
+if ($NewAccess) {
+    Write-Host "This helper only issues a pairing code; it does not rotate the Dashboard password."
+    Write-Host "To set a new password, use: hermes config unset dashboard.basic_auth.password_hash"
+    Write-Host "then stop and start the Dashboard."
+}
 Write-Host ""
 
 $python = Get-Command python -ErrorAction SilentlyContinue
